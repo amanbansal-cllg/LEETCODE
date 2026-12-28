@@ -1,13 +1,13 @@
 name: Sync LeetCode
 
-# Pulls new accepted solutions from LeetCode once a day.
+# Pulls new accepted solutions from LeetCode. Off by default: it only runs
+# when started by hand from the Actions tab (LeetHub does the day-to-day sync).
 # Needs one repository secret: LEETCODE_SESSION (the cookie of that name from
-# leetcode.com while signed in). When the cookie expires this run fails with a
-# message saying so; replace the secret with a fresh cookie.
+# leetcode.com while signed in). To run it daily, add under "on:":
+#   schedule:
+#     - cron: "30 0 * * *"   # every day, 06:00 IST
 
 on:
-  schedule:
-    - cron: "30 0 * * *"   # every day, 06:00 IST
   workflow_dispatch:
 
 permissions:
