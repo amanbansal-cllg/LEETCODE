@@ -1,0 +1,34 @@
+name: Sync LeetCode
+
+# Pulls new accepted solutions from LeetCode once a day.
+# Needs one repository secret: LEETCODE_SESSION (the cookie of that name from
+# leetcode.com while signed in). When the cookie expires this run fails with a
+# message saying so; replace the secret with a fresh cookie.
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # every day, 06:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: leetcode-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull accepted solutions
+        env:
+          LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
+          LEETCODE_CSRF_TOKEN: ${{ secrets.LEETCODE_CSRF_TOKEN }}
+        run: |
+          git config user.name "Aman Bansal"
+          git config user.email "218481108+amanbansal-cllg@users.noreply.github.com"
+          python .github/scripts/leetcode_sync.py
+          git push
